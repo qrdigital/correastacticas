@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACKTAC GEAR - Correas Tácticas & Equipamiento EDC</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="shortcut icon" href="logo.png" type="image/png">
+
+    <!-- Meta etiquetas para Previsualización en WhatsApp / Redes Sociales (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="BLACKTAC GEAR | Correas Tácticas & EDC">
+    <meta property="og:description" content="Catálogo oficial de correas tácticas Cuero, TDU y Duty. Haz tu pedido directo por WhatsApp.">
+    <meta property="og:image" content="logo.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
+
+    <style>
+        :root {
+            --primary: #4a5d4e;      /* Verde Militar */
+            --primary-dark: #2e3b30;
+            --accent: #d4a359;        /* Coyote / Tan */
+            --bg-dark: #121212;      
+            --card-bg: #1e1e1e;
+            --text-light: #f5f5f5;
+            --whatsapp: #25D366;
+            --max-w: 480px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            background: #0a0a0a; 
+            color: var(--text-light); 
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container { 
+            width: 100%;
+            max-width: var(--max-w); 
+            background: var(--bg-dark); 
+            min-height: 100vh; 
+            padding-bottom: 110px; 
+            box-shadow: 0 0 25px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        
+        header { 
+            text-align: center; 
+            padding: 20px 15px 15px; 
+            background: #181818; 
+            border-bottom: 1px solid #333; 
+        }
+
+        .header-logo {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        .category-nav-wrapper {
+            position: sticky; top: 0; z-index: 100; background: #181818;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        .category-nav {
+            display: flex; gap: 8px; overflow-x: auto; padding: 12px 15px;
+        }
+        .category-nav::-webkit-scrollbar { height: 5px; }
+        .category-nav::-webkit-scrollbar-track { background: #121212; }
+        .category-nav::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        .cat-btn {
+            background: #2a2a2a; border: 1px solid #3a3a3a; padding: 8px 16px; border-radius: 6px;
+            font-size: 12px; font-weight: bold; color: #ccc; white-space: nowrap; cursor: pointer;
+            transition: 0.2s; flex-shrink: 0; text-transform: uppercase;
+        }
+        .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .product-card { 
+            margin: 15px; background: var(--card-bg); border-radius: 10px; overflow: hidden; 
+            border: 1px solid #2e2e2e; box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column; position: relative;
+        }
+        .product-card.hidden { display: none; }
+        .product-img { width: 100%; height: 220px; object-fit: contain; background: #181818; padding: 10px; }
+        .product-content { padding: 14px; }
+        .product-content h3 { margin: 0; font-size: 16px; color: #fff; font-weight: 700; }
+        .product-content p { font-size: 12px; color: #999; margin: 6px 0 10px; line-height: 1.4; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .selector-label { font-size: 11px; font-weight: bold; color: var(--accent); display: block; margin-bottom: 4px; text-transform: uppercase; }
+        
+        .variant-select {
+            width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #444;
+            font-size: 12px; background: #121212; color: #fff;
+        }
+
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .price { font-size: 18px; font-weight: bold; color: var(--accent); }
+
+        .btn-add { 
+            background: var(--primary); color: white; border: none; padding: 10px 16px;
+            border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-add:active { transform: scale(0.96); }
+
+        #cart-counter {
+            position: fixed; top: 12px; 
+            left: 50%; transform: translateX(calc(var(--max-w) / 2 - 85px));
+            background: var(--accent); color: #000;
+            padding: 6px 14px; border-radius: 20px; font-weight: 900; font-size: 12px;
+            z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.5); cursor: pointer;
+        }
+
+        #modal-cart {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); z-index: 2000; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: #1e1e1e; width: 85%; max-width: 380px; border-radius: 12px; padding: 20px; border: 1px solid #333;
+        }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #2a2a2a; font-size: 12px; color: #ddd; }
+        .remove { color: #ff5252; margin-left: 8px; cursor: pointer; font-weight: bold; }
+
+        #cta-fijo {
+            position: fixed; bottom: 0; 
+            left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: var(--max-w);
+            background: #181818; padding: 12px 15px; box-sizing: border-box;
+            border-top: 1px solid #2e2e2e; z-index: 999;
+        }
+        .btn-send {
+            background: var(--whatsapp); color: white; text-align: center; padding: 13px;
+            border-radius: 8px; font-weight: bold; cursor: pointer; border: none; width: 100%; font-size: 15px; text-transform: uppercase;
+        }
+
+        @media (max-width: 480px) {
+            #cart-counter { right: 12px; left: auto; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cart-counter" onclick="toggleModal(true)">🛒 <span id="items-count">0</span></div>
+
+<div class="app-container">
+    <header>
+        <img src="logo.jpg" alt="BLACKTAC GEAR" class="header-logo">
+    </header>
+
+    <div class="category-nav-wrapper">
+        <div class="category-nav">
+            <button class="cat-btn active" onclick="filterCategory('todos', this)">Todos</button>
+            <button class="cat-btn" onclick="filterCategory('cuero', this)">Correa Cuero</button>
+            <button class="cat-btn" onclick="filterCategory('tdu', this)">Correa TDU</button>
+            <button class="cat-btn" onclick="filterCategory('duty', this)">Correa Duty</button>
+        </div>
+    </div>
+
+    <div id="product-list">
+
+        <!-- 1. CORREA CUERO -->
+        <div class="product-card" data-cat="cuero">
+            <img class="product-img" id="img_cuero" src="cueronegro.jpg" alt="Correa Táctica Cuero">
+            <div class="product-content">
+                <h3>Correa Táctica de Cuero</h3>
+                <p>Alma reforzada para porte diario y hebilla de alta resistencia.</p>
+                
+                <div class="options-grid">
+                    <div>
+                        <span class="selector-label">Color:</span>
+                        <select class="variant-select" id="col_cuero" onchange="updateImg('img_cuero', this)">
+                            <option value="Negro" data-img="cueronegro.jpg">Negro</option>
+                            <option value="Marrón" data-img="cueromarron.jpg">Marrón</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="selector-label">Talla:</span>
+                        <select class="variant-select" id="talla_cuero">
+                            <option value="30">Talla 30</option>
+                            <option value="32">Talla 32</option>
+                            <option value="34">Talla 34</option>
+                            <option value="36">Talla 36</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="price-row">
+                    <span class="price">S/ 299.00</span>
+                    <button class="btn-add" onclick="add('Correa Táctica Cuero', 299.00, 'col_cuero', 'talla_cuero')">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. CORREA TDU -->
+        <div class="product-card" data-cat="tdu">
+            <img class="product-img" id="img_tdu" src="tdunegro.jpg" alt="Correa TDU">
+            <div class="product-content">
+                <h3>Correa Táctica TDU</h3>
+                <p>Nylon de resistencia extrema con hebilla no metálica de perfil bajo.</p>
+                
+                <div class="options-grid">
+                    <div>
+                        <span class="selector-label">Color:</span>
+                        <select class="variant-select" id="col_tdu" onchange="updateImg('img_tdu', this)">
+                            <option value="Negro" data-img="tdunegro.jpg">Negro</option>
+                            <option value="Oliva" data-img="tduoliva.jpg">Oliva</option>
+                            <option value="Verde" data-img="tduverde.jpg">Verde</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="selector-label">Talla:</span>
+                        <select class="variant-select" id="talla_tdu">
+                            <option value="30">Talla 30</option>
+                            <option value="32">Talla 32</option>
+                            <option value="34">Talla 34</option>
+                            <option value="36">Talla 36</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="price-row">
+                    <span class="price">S/ 135.00</span>
+                    <button class="btn-add" onclick="add('Correa TDU 1.5', 135.00, 'col_tdu', 'talla_tdu')">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CORREA DUTY -->
+        <div class="product-card" data-cat="duty">
+            <img class="product-img" id="img_duty" src="dutynegra.jpg" alt="Correa Duty">
+            <div class="product-content">
+                <h3>Correa Táctica Duty</h3>
+                <p>Cinturón de servicio pesado diseñado para soporte operacional continuo.</p>
+                
+                <div class="options-grid">
+                    <div>
+                        <span class="selector-label">Color:</span>
+                        <select class="variant-select" id="col_duty" onchange="updateImg('img_duty', this)">
+                            <option value="Negra" data-img="dutynegra.jpg">Negra</option>
+                            <option value="Marrón" data-img="dutymarron.jpg">Marrón</option>
+                            <option value="Oliva" data-img="dutyoliva.jpg">Oliva</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="selector-label">Talla:</span>
+                        <select class="variant-select" id="talla_duty">
+                            <option value="30">Talla 30</option>
+                            <option value="32">Talla 32</option>
+                            <option value="34">Talla 34</option>
+                            <option value="36">Talla 36</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="price-row">
+                    <span class="price">S/ 149.00</span>
+                    <button class="btn-add" onclick="add('Correa Táctica Duty', 149.00, 'col_duty', 'talla_duty')">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="modal-cart">
+    <div class="modal-content">
+        <h3 style="margin-top:0; color: var(--accent); text-transform: uppercase; font-size:16px;">Resumen de Equipo</h3>
+        <div id="cart-list"></div>
+        <div style="margin-top:20px; font-size:16px; display:flex; justify-content:space-between; color:#fff;">
+            <strong>Total:</strong>
+            <strong id="modal-total" style="color:var(--accent);">S/ 0.00</strong>
+        </div>
+        <button class="btn-send" style="margin-top:20px" onclick="send()">Enviar Pedido por WhatsApp</button>
+        <p onclick="toggleModal(false)" style="text-align:center; color:#888; font-size:12px; margin-top:15px; cursor:pointer; text-transform:uppercase;">Seguir Explorando</p>
+    </div>
+</div>
+
+<div id="cta-fijo">
+    <button class="btn-send" onclick="toggleModal(true)">
+        Ver Pedido (<span id="cta-total">S/ 0.00</span>)
+    </button>
+</div>
+
+<script>
+    let cart = [];
+
+    function updateImg(imgId, selectElem) {
+        const selectedOption = selectElem.options[selectElem.selectedIndex];
+        const newSrc = selectedOption.getAttribute('data-img');
+        if(newSrc) {
+            document.getElementById(imgId).src = newSrc;
+        }
+    }
+
+    function filterCategory(cat, btn) {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const cards = document.querySelectorAll('.product-card');
+        cards.forEach(card => {
+            if (cat === 'todos' || card.getAttribute('data-cat') === cat) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function add(name, price, colId, tallaId) {
+        const color = document.getElementById(colId).value;
+        const talla = document.getElementById(tallaId).value;
+        const fullName = `${name} [${color} - Talla ${talla}]`;
+
+        cart.push({ id: Date.now(), name: fullName, price });
+        update();
+    }
+
+    function remove(id) {
+        cart = cart.filter(i => i.id !== id);
+        update();
+        if(cart.length === 0) toggleModal(false);
+    }
+
+    function update() {
+        let total = cart.reduce((s, i) => s + i.price, 0);
+        document.getElementById('items-count').innerText = cart.length;
+        document.getElementById('cta-total').innerText = 'S/ ' + total.toFixed(2);
+        document.getElementById('modal-total').innerText = 'S/ ' + total.toFixed(2);
+        document.getElementById('cart-list').innerHTML = cart.map(i => `
+            <div class="cart-item">
+                <span>${i.name}</span>
+                <span>S/ ${i.price.toFixed(2)} <span class="remove" onclick="remove(${i.id})">✕</span></span>
+            </div>
+        `).join('');
+    }
+
+    function toggleModal(s) { document.getElementById('modal-cart').style.display = s ? 'flex' : 'none'; }
+
+    function send() {
+        if(cart.length === 0) return;
+        const total = cart.reduce((s, i) => s + i.price, 0);
+        let msg = "¡Hola BLACKTAC Gear! ⚡ Quiero realizar el siguiente pedido táctico:\n\n" + cart.map((i) => `- ${i.name}: S/ ${i.price.toFixed(2)}`).join('\n');
+        msg += `\n\n*Total a pagar: S/ ${total.toFixed(2)}*`;
+        
+        window.open(`https://wa.me/51928644516?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+</script>
+</body>
+</html>
